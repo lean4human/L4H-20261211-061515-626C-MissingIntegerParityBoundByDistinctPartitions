@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The conjecture starts at size eleven. Repeated parts remain in the carrier at that size and above.",
+      "clause": "ordinary_partition_domain",
+      "conclusion": "Both parity filters and the distinct-part filter act on the full ordinary partition carrier.",
+      "definitions": "An ordinary partition is a multiset of positive parts summing to the given size. The natural partition type supplies this carrier.",
+      "dependencies": "Mathlib provides the natural partition type and its finite enumeration. No marked partition type is used.",
+      "hypotheses": "The outer size bound is the only numeric hypothesis. Ordinary partitions can have repeated parts.",
+      "nonvacuity": "A one-part partition exists at every eligible size. The partition into ones is also a valid carrier element.",
+      "quantifiers": "For each eligible size, the finite universe contains every ordinary partition of that size exactly once.",
+      "scope_and_credit": "This is the unrestricted partition setting named in Section Two of the authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size zero and the upper endpoint are excluded. A largest part of one gives an empty interval and zero missing sizes.",
+      "clause": "missing_positive_sizes",
+      "conclusion": "Taking the filtered set cardinality counts each absent positive size below the largest part exactly once.",
+      "definitions": "The finite support supplies the maximum. The half-open interval from one to that maximum is filtered for sizes absent from the support.",
+      "dependencies": "The statistic uses support, finite supremum, a half-open interval, membership and cardinality supplied by Mathlib.",
+      "hypotheses": "At an eligible size every partition has a positive part. The maximum of its support is therefore the actual largest part.",
+      "nonvacuity": "The single part of size eleven gives ten missing sizes, whereas the partition into ones gives zero.",
+      "quantifiers": "The missing-size statistic is evaluated for each ordinary partition and ranges over individual positive sizes.",
+      "scope_and_credit": "The abstract and introduction on page one specify positivity, strictness at the largest part, and absence as a part. Corollary Two point Two on page three confirms the same statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero missing sizes are counted in the even class, as the even sum on page four begins at zero.",
+      "clause": "even_and_odd_counts",
+      "conclusion": "Cardinalities of the two filters recover the paper’s even and odd counts in the stated order.",
+      "definitions": "The residues zero and one modulo two encode evenness and oddness respectively for natural missing-size counts.",
+      "dependencies": "Remainders modulo two and finite cardinalities implement the parity counts using Mathlib.",
+      "hypotheses": "The filters depend only on the number of absent positive sizes. Part multiplicity parity adds no hypothesis.",
+      "nonvacuity": "At size eleven, the partition into ones has zero missing sizes and the partition with parts ten and one has eight missing sizes. The partition with parts nine and two has seven missing sizes.",
+      "quantifiers": "For each eligible size the parity conditions are evaluated over all ordinary partitions of that size.",
+      "scope_and_credit": "The parity counts are those defined for unrestricted partitions on page four, just before Corollary Two point Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton multiset meets the equality of cardinalities. A repeated part makes the support cardinality strictly smaller.",
+      "clause": "distinct_partition_count",
+      "conclusion": "The cardinality of the distinctness filter is the number of partitions into pairwise distinct parts.",
+      "definitions": "The support counts each present size once. Its size equals the multiset cardinality exactly when every present size occurs once.",
+      "dependencies": "The equality compares Mathlib finite support and multiset cardinalities, each computed on the same parts.",
+      "hypotheses": "Pairwise distinctness selects only the comparison count. Repetition remains allowed in the ordinary parity counts.",
+      "nonvacuity": "The partition with one part of size eleven is counted on the right, and the partition of eleven into ones fails the distinctness criterion.",
+      "quantifiers": "For each eligible size the distinctness filter ranges over the same full ordinary partition universe.",
+      "scope_and_credit": "The last line of the conjecture on page five defines this count explicitly. Corollary Two point Three gives an alternative equinumerous statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input ten is excluded and eleven is included. Sizes outside the source domain satisfy no hypothesis of the implication.",
+      "clause": "universal_strict_threshold",
+      "conclusion": "The implication binds the full inequality for each eligible size and retains the original universal scope.",
+      "definitions": "A natural size satisfying the strict bound corresponds uniquely to an integer satisfying that bound.",
+      "dependencies": "The quantifier and natural order predicate use standard Lean and Mathlib arithmetic domains.",
+      "hypotheses": "The sole size hypothesis is that ten is strictly less than the size. This entails the positivity used in the partition definitions.",
+      "nonvacuity": "Eleven is a concrete input satisfying the antecedent, and there are eligible sizes above every natural cutoff.",
+      "quantifiers": "The proposition quantifies universally over size and asserts the bound on every eligible input, with no upper cutoff.",
+      "scope_and_credit": "The threshold comes from the first sentence of Conjecture Two point Eight on page five. The separate positivity conjecture on that page uses thirty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality fails the strict comparison. A negative difference remains negative after the integer casts and subtraction.",
+      "clause": "signed_strict_inequality",
+      "conclusion": "The even count minus the odd count is strictly less than the distinct-part count, with the subtraction order fixed by the source.",
+      "definitions": "The even and odd counts are cast separately from naturals to integers before subtraction. The distinct-part count is also cast to integers.",
+      "dependencies": "This uses integer subtraction and order on cast finite cardinalities. The generating-function and congruence passages supply context for the source conjecture.",
+      "hypotheses": "The strict size bound is sufficient to state the comparison. Neither a sign assumption on the difference nor any assumption on the parts is added.",
+      "nonvacuity": "One-part partitions contribute to the distinct count at each eligible size, and the parity counts are defined on the full nonempty carrier.",
+      "quantifiers": "The signed comparison is made for every size satisfying the source threshold.",
+      "scope_and_credit": "The authors pose this exact signed strict upper bound on page five. The registered theorem for Question Three concerns a separate overpartition identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9baf4c545ba1a253ed04e0db0096d38fdeecf7265d47569f909526876e1f47f",
+  "repository": "lean4human/L4H-20261211-061515-626C-MissingIntegerParityBoundByDistinctPartitions",
+  "reviewer_operation": "site-review-F9CzKKzjrgXhI0SyUxrlvEFu1mSpfYwea8_ZFLndl5Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed manuscript faithfully states the complete conjecture from page five, with the missing-size definition from pages one through three and the parity definitions from page four. The six clauses cover the unrestricted partition carrier, missing-positive-size statistic, even and odd classifications, distinct-part comparison count, full size quantifier with its strict threshold, and signed strict inequality. The adjacent positivity conjecture, the requests for congruences and formulas, and the overpartition identity are independently located in the same paper.",
+  "source_digest": "3b632467f8f7760c8010245c5ae2003e49c608aec72398eda7a386063a63b527",
+  "target_id": "proposition"
+}
