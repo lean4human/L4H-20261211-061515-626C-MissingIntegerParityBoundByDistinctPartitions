@@ -24,6 +24,30 @@
           "value": "对每个大于十的整数，缺失正整数个数为偶数的普通分拆数减去缺失正整数个数为奇数的普通分拆数，严格小于部件两两互异的分拆数。"
         }
       },
+      "review": {
+        "boundary_cases": "Eleven is the first eligible size. Zero missing sizes belongs to the even class. The missing-size interval excludes both zero and the largest part, and is empty when the largest part is one.",
+        "correspondence": {
+          "conclusion": "The integer difference obtained by subtracting the odd class count from the even class count is strictly less than the count of partitions into distinct parts.",
+          "correspondence": "The target enumerates ordinary partitions of the given size and filters that carrier using its support and original multiset. The natural cardinalities are cast to integers before forming the difference.",
+          "definitions": "Pages one through three define missing positive integers in unrestricted partitions. Page four defines the even and odd partition counts. Page five defines the count of partitions into distinct parts.",
+          "hypotheses": "The sole restriction on the partition size is that it is an integer strictly greater than ten. Such integers are exactly the eligible sizes in the natural-number formulation.",
+          "reviewer": "site-review-F9CzKKzjrgXhI0SyUxrlvEFu1mSpfYwea8_ZFLndl5Q",
+          "scope": "The target preserves the complete Conjecture Two point Eight as an open proposition. The same paper poses a separate threshold identity for overpartitions in Question Three.",
+          "source_statement": "The three authors state Conjecture Two point Eight in subsection Two point One on page five of the first arXiv version."
+        },
+        "dependencies": "The target imports Mathlib and uses ordinary natural partitions, finite sets, multisets and integer arithmetic. The statement uses elementary definitions from the source and requires no generating-function identity or upstream resolution.",
+        "domains": "The quantified size and the candidate positive part sizes are natural numbers in Lean. The final comparison uses integers. The positivity restrictions in the source give the same domains.",
+        "evidence": {
+          "audit_sha256": "8354b3380ba6bd14c74babb59f9396939377f28cd0825a6f0542723f42a959ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a9baf4c545ba1a253ed04e0db0096d38fdeecf7265d47569f909526876e1f47f"
+        },
+        "nonvacuity": "Eleven satisfies the size bound. The partition of eleven into ones belongs to the carrier and has zero missing sizes. The partition with sole part eleven has pairwise distinct parts.",
+        "preparer": "site-publication-f86815812e2b0e1e5a713cc1fd56342ab86dcd33",
+        "reviewer": "site-review-F9CzKKzjrgXhI0SyUxrlvEFu1mSpfYwea8_ZFLndl5Q",
+        "source_sha256": "3b632467f8f7760c8010245c5ae2003e49c608aec72398eda7a386063a63b527",
+        "target_digest": "9e3769e42461fd0a3d154158df5bafb631b9079774b781864ccb69ec3df5b59b"
+      },
       "source": {
         "authors": [
           "Subhash Chand Bhoria",
@@ -36,7 +60,7 @@
         "revision": "f86815812e2b0e1e5a713cc1fd56342ab86dcd33",
         "sha256": "3b632467f8f7760c8010245c5ae2003e49c608aec72398eda7a386063a63b527"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9e3769e42461fd0a3d154158df5bafb631b9079774b781864ccb69ec3df5b59b"
     }
   }

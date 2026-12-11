@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $\\mathcal{P}(n)$ be the set of ordinary partitions of $n$.",
+      "id": "ordinary_partition_domain",
+      "lean_fragment": "let partitions : Finset (Nat.Partition n) := Finset.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\lambda\\in\\mathcal{P}(n)$, let $L(\\lambda)$ be its largest part and define the number of missing integers by\n$$\ng(\\lambda)=\\#\\{a\\in\\mathbb{Z}\\mid 1\\le a<L(\\lambda),\\ a\\text{ does not occur as a part of }\\lambda\\}.\n$$",
+      "id": "missing_positive_sizes",
+      "lean_fragment": "let missing : Nat.Partition n → ℕ := fun p =>\n      ((Finset.Ico (1 : ℕ) (p.parts.toFinset.sup id)).filter\n        (fun a => a ∉ p.parts.toFinset)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_e(n)$ count the partitions $\\lambda\\in\\mathcal{P}(n)$ for which $g(\\lambda)$ is even, and let $M_o(n)$ count those for which it is odd.",
+      "id": "even_and_odd_counts",
+      "lean_fragment": "let evenCount := (partitions.filter (fun p => missing p % 2 = 0)).card\n    let oddCount := (partitions.filter (fun p => missing p % 2 = 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q(n)$ be the number of partitions of $n$ into pairwise distinct parts.",
+      "id": "distinct_partition_count",
+      "lean_fragment": "let distinctCount :=\n      (partitions.filter (fun p => p.parts.toFinset.card = p.parts.card)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every integer $n>10$,",
+      "id": "universal_strict_threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 10 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every integer $n>10$,\n$$\nM_e(n)-M_o(n)<q(n).\n$$",
+      "id": "signed_strict_inequality",
+      "lean_fragment": "(evenCount : ℤ) - (oddCount : ℤ) < (distinctCount : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f86815812e2b0e1e5a713cc1fd56342ab86dcd33",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full strict upper bound for every integer greater than ten, using all ordinary partitions and taking the even count minus the odd count in the integers.",
+      "credit": "Subhash Chand Bhoria, Pramod Eyyunni, and Subhrangsu Santra proposed the inequality in Conjecture Two point Eight of the first arXiv version. Their preceding corollary credits an earlier entry in the On-Line Encyclopedia of Integer Sequences for the signed-count sequence.",
+      "motivation": "Counting missing positive sizes by parity reveals a bias among ordinary partitions. The conjecture compares the signed excess of the even class over the odd class with the number of partitions into distinct parts.",
+      "statement": "For a positive integer $n$, let $\\mathcal{P}(n)$ be the set of ordinary partitions of $n$. For $\\lambda\\in\\mathcal{P}(n)$, let $L(\\lambda)$ be its largest part and define the number of missing integers by\n$$\ng(\\lambda)=\\#\\{a\\in\\mathbb{Z}\\mid 1\\le a<L(\\lambda),\\ a\\text{ does not occur as a part of }\\lambda\\}.\n$$\nLet $M_e(n)$ count the partitions $\\lambda\\in\\mathcal{P}(n)$ for which $g(\\lambda)$ is even, and let $M_o(n)$ count those for which it is odd. Let $q(n)$ be the number of partitions of $n$ into pairwise distinct parts.\n\nThe conjecture asserts that for every integer $n>10$,\n$$\nM_e(n)-M_o(n)<q(n).\n$$",
+      "title": "Bhoria–Eyyunni–Santra conjecture on missing-integer parity and distinct partitions"
+    },
+    "zh": {
+      "contribution": "Lean 目标枚举全部普通分拆，在整数中计算偶数类减去奇数类，并保留对每个大于十的整数成立的严格上界。",
+      "credit": "严格上界由 Subhash Chand Bhoria、Pramod Eyyunni 与 Subhrangsu Santra 在论文第一版的猜想二点八中提出。论文此前的推论就有符号计数序列引述了整数数列在线百科全书的已有条目。",
+      "motivation": "按缺失正整数个数的奇偶性分类，可以比较普通分拆两类的数量。原作者猜想，偶数类减去奇数类所得的有符号差，严格小于部件两两互异的分拆数。",
+      "statement": "对正整数 $n$，记 $\\mathcal{P}(n)$ 为 $n$ 的所有普通整数分拆构成的集合。对 $\\lambda\\in\\mathcal{P}(n)$，记 $L(\\lambda)$ 为它的最大部件，并定义缺失整数的个数为\n$$\ng(\\lambda)=\\#\\{a\\in\\mathbb{Z}\\mid 1\\le a<L(\\lambda),\\ a\\text{ 未作为 }\\lambda\\text{ 的部件出现}\\}.\n$$\n记 $M_e(n)$ 为 $g(\\lambda)$ 为偶数的分拆个数，$M_o(n)$ 为 $g(\\lambda)$ 为奇数的分拆个数。记 $q(n)$ 为 $n$ 的部件两两互异的分拆个数。\n\n原作者猜想，对每个整数 $n>10$，都有\n$$\nM_e(n)-M_o(n)<q(n).\n$$",
+      "title": "Bhoria、Eyyunni 与 Santra 关于分拆中缺失整数奇偶性与互异部件分拆的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061515-626C-MissingIntegerParityBoundByDistinctPartitions",
+  "review_scope": {
+    "boundary_cases": "Eleven is the first eligible size. Zero missing sizes belongs to the even class. The missing-size interval excludes both zero and the largest part, and is empty when the largest part is one.",
+    "correspondence": {
+      "conclusion": "The integer difference obtained by subtracting the odd class count from the even class count is strictly less than the count of partitions into distinct parts.",
+      "correspondence": "The target enumerates ordinary partitions of the given size and filters that carrier using its support and original multiset. The natural cardinalities are cast to integers before forming the difference.",
+      "definitions": "Pages one through three define missing positive integers in unrestricted partitions. Page four defines the even and odd partition counts. Page five defines the count of partitions into distinct parts.",
+      "hypotheses": "The sole restriction on the partition size is that it is an integer strictly greater than ten. Such integers are exactly the eligible sizes in the natural-number formulation.",
+      "reviewer": "site-review-F9CzKKzjrgXhI0SyUxrlvEFu1mSpfYwea8_ZFLndl5Q",
+      "scope": "The target preserves the complete Conjecture Two point Eight as an open proposition. The same paper poses a separate threshold identity for overpartitions in Question Three.",
+      "source_statement": "The three authors state Conjecture Two point Eight in subsection Two point One on page five of the first arXiv version."
+    },
+    "dependencies": "The target imports Mathlib and uses ordinary natural partitions, finite sets, multisets and integer arithmetic. The statement uses elementary definitions from the source and requires no generating-function identity or upstream resolution.",
+    "domains": "The quantified size and the candidate positive part sizes are natural numbers in Lean. The final comparison uses integers. The positivity restrictions in the source give the same domains.",
+    "nonvacuity": "Eleven satisfies the size bound. The partition of eleven into ones belongs to the carrier and has zero missing sizes. The partition with sole part eleven has pairwise distinct parts.",
+    "preparer": "site-publication-f86815812e2b0e1e5a713cc1fd56342ab86dcd33",
+    "reviewer": "site-review-F9CzKKzjrgXhI0SyUxrlvEFu1mSpfYwea8_ZFLndl5Q",
+    "source_sha256": "3b632467f8f7760c8010245c5ae2003e49c608aec72398eda7a386063a63b527",
+    "target_digest": "9e3769e42461fd0a3d154158df5bafb631b9079774b781864ccb69ec3df5b59b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Subhash Chand Bhoria",
+      "Pramod Eyyunni",
+      "Subhrangsu Santra"
+    ],
+    "locator": "Conjecture Two point Eight in subsection Two point One on page five. The parity counts are defined on page four.",
+    "path": "README.md",
+    "prior_credit": "Bhoria, Eyyunni, and Santra state the strict inequality as the original conjecture. Their preceding corollary identifies the generating function of the signed parity counts and credits the earlier sequence entry in the On-Line Encyclopedia of Integer Sequences.",
+    "revision": "f86815812e2b0e1e5a713cc1fd56342ab86dcd33",
+    "sha256": "3b632467f8f7760c8010245c5ae2003e49c608aec72398eda7a386063a63b527"
+  },
+  "source_digest": "3b632467f8f7760c8010245c5ae2003e49c608aec72398eda7a386063a63b527",
+  "sources": {
+    "README.md": {
+      "sha256": "3b632467f8f7760c8010245c5ae2003e49c608aec72398eda7a386063a63b527"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 10 < n →\n    let partitions : Finset (Nat.Partition n) := Finset.univ\n    let missing : Nat.Partition n → ℕ := fun p =>\n      ((Finset.Ico (1 : ℕ) (p.parts.toFinset.sup id)).filter\n        (fun a => a ∉ p.parts.toFinset)).card\n    let evenCount := (partitions.filter (fun p => missing p % 2 = 0)).card\n    let oddCount := (partitions.filter (fun p => missing p % 2 = 1)).card\n    let distinctCount :=\n      (partitions.filter (fun p => p.parts.toFinset.card = p.parts.card)).card\n    (evenCount : ℤ) - (oddCount : ℤ) < (distinctCount : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "9e3769e42461fd0a3d154158df5bafb631b9079774b781864ccb69ec3df5b59b"
+  },
+  "target_id": "proposition"
+}
