@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061515-626C-MissingIntegerParityBoundByDistinctPartitions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $\\mathcal{P}(n)$ be the set of ordinary partitions of $n$. For $\\lambda\\in\\mathcal{P}(n)$, let $L(\\lambda)$ be its largest part and define the number of missing integers by\n$$\ng(\\lambda)=\\#\\{a\\in\\mathbb{Z}\\mid 1\\le a<L(\\lambda),\\ a\\text{ does not occur as a part of }\\lambda\\}.\n$$\nLet $M_e(n)$ count the partitions $\\lambda\\in\\mathcal{P}(n)$ for which $g(\\lambda)$ is even, and let $M_o(n)$ count those for which it is odd. Let $q(n)$ be the number of partitions of $n$ into pairwise distinct parts.\n\nThe conjecture asserts that for every integer $n>10$,\n$$\nM_e(n)-M_o(n)<q(n).\n$$",
+          "title": "Bhoria–Eyyunni–Santra conjecture on missing-integer parity and distinct partitions",
+          "value": "For every integer greater than ten, the number of ordinary partitions with an even number of missing positive integers minus the number with an odd number is strictly less than the number of partitions into pairwise distinct parts."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，记 $\\mathcal{P}(n)$ 为 $n$ 的所有普通整数分拆构成的集合。对 $\\lambda\\in\\mathcal{P}(n)$，记 $L(\\lambda)$ 为它的最大部件，并定义缺失整数的个数为\n$$\ng(\\lambda)=\\#\\{a\\in\\mathbb{Z}\\mid 1\\le a<L(\\lambda),\\ a\\text{ 未作为 }\\lambda\\text{ 的部件出现}\\}.\n$$\n记 $M_e(n)$ 为 $g(\\lambda)$ 为偶数的分拆个数，$M_o(n)$ 为 $g(\\lambda)$ 为奇数的分拆个数。记 $q(n)$ 为 $n$ 的部件两两互异的分拆个数。\n\n原作者猜想，对每个整数 $n>10$，都有\n$$\nM_e(n)-M_o(n)<q(n).\n$$",
+          "title": "Bhoria、Eyyunni 与 Santra 关于分拆中缺失整数奇偶性与互异部件分拆的猜想",
+          "value": "对每个大于十的整数，缺失正整数个数为偶数的普通分拆数减去缺失正整数个数为奇数的普通分拆数，严格小于部件两两互异的分拆数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Subhash Chand Bhoria",
+          "Pramod Eyyunni",
+          "Subhrangsu Santra"
+        ],
+        "locator": "Conjecture Two point Eight in subsection Two point One on page five. The parity counts are defined on page four.",
+        "path": "README.md",
+        "prior_credit": "Bhoria, Eyyunni, and Santra state the strict inequality as the original conjecture. Their preceding corollary identifies the generating function of the signed parity counts and credits the earlier sequence entry in the On-Line Encyclopedia of Integer Sequences.",
+        "revision": "f86815812e2b0e1e5a713cc1fd56342ab86dcd33",
+        "sha256": "3b632467f8f7760c8010245c5ae2003e49c608aec72398eda7a386063a63b527"
+      },
+      "state": "preparing",
+      "target_digest": "9e3769e42461fd0a3d154158df5bafb631b9079774b781864ccb69ec3df5b59b"
+    }
+  }
 }
